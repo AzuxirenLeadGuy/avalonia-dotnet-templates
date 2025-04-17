@@ -57,6 +57,11 @@
       "type": "computed",
       "value": "(MVVMToolkit == \"CommunityToolkit\")"
     },
+    "CsMarkupOnly": {
+      "type": "parameter",
+      "datatype": "bool",
+      "description": "Specifies if only C# markup is used for the project"
+    },
     "AvaloniaVersion": {
       "type": "parameter",
       "description": "The target version of Avalonia NuGet packages.",
@@ -120,6 +125,21 @@
           "exclude": [
             "Directory.Packages.props"
           ]
+        },
+        {
+          "condition": "(CsMarkupOnly)",
+          "exclude": [
+            "AvaloniaTest/App.axaml",
+            "AvaloniaTest/Views/MainWindow.axaml",
+            "AvaloniaTest/Views/MainView.axaml",
+            "AvaloniaTest/ViewLocator.cs",
+            "AvaloniaTest/App.RemoveViewLocator.axaml"
+          ],
+          "rename": {
+            "App.axaml.cs": "App.cs",
+            "MainView.axaml.cs": "MainView.cs",
+            "MainWindow.axaml.cs": "MainWindow.cs"
+          }
         }
       ]
     }
